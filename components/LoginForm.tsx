@@ -14,10 +14,10 @@ export function LoginForm({ next }: { next: string }) {
     <form action={formAction} className="flex flex-col gap-4">
       <input type="hidden" name="next" value={next} />
       <div className="flex flex-col gap-1.5">
-        <label htmlFor="email" className="text-sm font-medium text-foreground">
-          이메일
+        <label htmlFor="username" className="text-sm font-medium text-foreground">
+          아이디
         </label>
-        <input id="email" name="email" type="email" required autoComplete="username" maxLength={254} className={inputClass} />
+        <input id="username" name="username" type="text" required autoComplete="username" autoCapitalize="none" spellCheck={false} maxLength={254} className={inputClass} />
       </div>
       <div className="flex flex-col gap-1.5">
         <label htmlFor="password" className="text-sm font-medium text-foreground">

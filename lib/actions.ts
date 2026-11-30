@@ -37,7 +37,8 @@ export async function sendMessageAction(_prev: FormState, formData: FormData): P
   }
 
   const name = cleanText(formData.get("name"), 50);
-  const email = cleanText(formData.get("email"), 254).toLowerCase();
+  // 로그인 칸은 "아이디"입니다. 환경변수 ADMIN_EMAIL 에 넣은 값(이메일이든 아이디든)과 비교합니다.
+  const email = cleanText(formData.get("username"), 254).toLowerCase();
   const message = cleanText(formData.get("message"), 2000);
 
   if (!name) return { error: "이름을 입력해 주세요." };
@@ -57,11 +58,12 @@ export async function sendMessageAction(_prev: FormState, formData: FormData): P
 // 관리자: 로그인 / 로그아웃
 // ---------------------------------------------------------------------------
 export async function loginAction(_prev: FormState, formData: FormData): Promise<FormState> {
-  const email = cleanText(formData.get("email"), 254).toLowerCase();
+  // 로그인 칸은 "아이디"입니다. 환경변수 ADMIN_EMAIL 에 넣은 값(이메일이든 아이디든)과 비교합니다.
+  const email = cleanText(formData.get("username"), 254).toLowerCase();
   const password = typeof formData.get("password") === "string" ? String(formData.get("password")).slice(0, 200) : "";
   const next = safeNextPath(formData.get("next"));
 
-  // 이메일 기준과 IP 기준을 함께 제한합니다. 이메일만 보면 공격자가 IP를 바꿔 가며 우회하고,
+  // 아이디 기준과 IP 기준을 함께 제한합니다. 아이디만 보면 공격자가 IP를 바꿔 가며 우회하고,
   // IP만 보면 공유 IP 의 다른 사용자까지 막힐 수 있기 때문입니다 (14주차).
   const ip = await clientIp();
   const byEmail = checkRateLimit(`login:email:${email}`, 5, 60_000);
@@ -71,7 +73,7 @@ export async function loginAction(_prev: FormState, formData: FormData): Promise
     return { error: `로그인 시도가 너무 많습니다. ${wait}초 후 다시 시도해 주세요.` };
   }
 
-  if (!email || !password) return { error: "이메일과 비밀번호를 입력해 주세요." };
+  if (!email || !password) return { error: "아이디와 비밀번호를 입력해 주세요." };
 
   let valid = false;
   try {
@@ -81,7 +83,7 @@ export async function loginAction(_prev: FormState, formData: FormData): Promise
     return { error: "로그인을 처리할 수 없습니다. 서버 설정을 확인해 주세요." };
   }
   // 어느 쪽이 틀렸는지 알려 주지 않습니다(계정 존재 여부 노출 방지).
-  if (!valid) return { error: "이메일 또는 비밀번호가 올바르지 않습니다." };
+  if (!valid) return { error: "아이디 또는 비밀번호가 올바르지 않습니다." };
 
   await setSessionCookie(email);
   redirect(next);

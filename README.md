@@ -33,7 +33,8 @@
 cp .env.local.example .env.local
 # 1) MONGODB_URI 를 본인 Atlas 주소로
 # 2) AUTH_SECRET:  openssl rand -base64 32
-# 3) ADMIN_EMAIL 입력, ADMIN_PASSWORD_HASH:  npm run hash-password -- "10자 이상의 비밀번호"
+# 3) ADMIN_EMAIL(로그인 화면의 "아이디") 입력, ADMIN_PASSWORD_HASH:  npm run hash-password -- "10자 이상의 비밀번호"
+#    출력된 해시의 $ 는 .env.local 에서 \$ 로 이스케이프해야 합니다 (Vercel 환경변수 화면에서는 그대로 입력)
 npm install
 npm run dev
 # http://localhost:3000   → 관리자: http://localhost:3000/login
