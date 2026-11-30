@@ -24,7 +24,7 @@ export const interests = [
   "클라우드",
 ] as const;
 
-// 소개 페이지의 "나는 이렇게 일해요" 카드
+// 소개 페이지의 "공부하는 방식" 카드
 export const principles = [
   {
     title: "직접 해 보고 고칩니다",

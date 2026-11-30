@@ -33,9 +33,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 일하는 방식 */}
+      {/* 공부하는 방식 */}
       <section className="flex flex-col gap-8">
-        <SectionTitle>일하는 방식</SectionTitle>
+        <SectionTitle>공부하는 방식</SectionTitle>
         <ol className="tone-cycle flex flex-col gap-6">
           {principles.map((p, i) => (
             <li
