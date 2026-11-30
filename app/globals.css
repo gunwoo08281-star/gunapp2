@@ -1,0 +1,252 @@
+@import "tailwindcss";
+
+/* ───────── 디자인 토큰 ─────────
+   콘셉트: 2도 인쇄(리소그래프). 종이 위에 잉크 두세 가지로 찍은 포스터처럼, 색을 아껴 씁니다.
+   별색은 버밀리온(주홍)과 코발트 둘이 주연이고, 딥그린·샌드는 조연입니다.
+   배경색 위 글자색은 항상 짝이 되는 --on-* 을 씁니다. 다크모드는 변수 값만 바뀝니다. */
+:root {
+  --background: #ebe5d6; /* 살짝 회색 낀 종이 */
+  --foreground: #15120f; /* 잉크 — 테두리와 그림자도 이 색 */
+  --card: #f6f1e5;
+  --muted: #5a5448;
+  --line: rgba(21, 18, 15, 0.18);
+  --accent: #bf2f08; /* 작은 글씨용 주홍(대비 확보) */
+  --ink-blue: #2433e6; /* 종이 위 글씨용 코발트 */
+  --bad: #c01f12;
+  --good: #14804a;
+
+  --spot-red: #ff4a1c;
+  --on-red: #15120f;
+  --spot-blue: #2f40ff;
+  --on-blue: #f6f1e5;
+  --spot-sand: #d6c9a8;
+  --on-sand: #15120f;
+  --spot-green: #1f4d3f;
+  --on-green: #f6f1e5;
+
+  /* 테마와 무관하게 늘 같은 색 (터미널, 반전 패널) */
+  --ink-fixed: #15120f;
+  --paper-fixed: #f6f1e5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #131110;
+    --foreground: #f0eadb;
+    --card: #1b1816;
+    --muted: #b3ab9c;
+    --line: rgba(240, 234, 219, 0.2);
+    --accent: #ff6a3d;
+    --ink-blue: #8a97ff;
+    --bad: #ff7b72;
+    --good: #5fe0a0;
+
+    --spot-red: #ff5a2c;
+    --spot-blue: #4458ff;
+    --spot-sand: #cdbf9d;
+    --spot-green: #2a6b57;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-ink-blue: var(--ink-blue);
+  --color-bad: var(--bad);
+  --color-good: var(--good);
+  --color-spot-red: var(--spot-red);
+  --color-on-red: var(--on-red);
+  --color-spot-blue: var(--spot-blue);
+  --color-on-blue: var(--on-blue);
+  --color-spot-sand: var(--spot-sand);
+  --color-on-sand: var(--on-sand);
+  --color-spot-green: var(--spot-green);
+  --color-on-green: var(--on-green);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-black-han), "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  /* 한글은 단어 단위로 줄바꿈해야 읽기 편합니다. 긴 URL 은 넘치지 않게 끊어 줍니다. */
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  line-height: 1.7;
+}
+
+/* 종이 입자 — 인쇄물 같은 질감. 클릭은 그대로 통과합니다 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.16;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.07 0 0 0 0 0.06 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark) {
+  body::before {
+    opacity: 0.1;
+    mix-blend-mode: screen;
+  }
+}
+
+::selection {
+  background: var(--spot-red);
+  color: var(--on-red);
+}
+
+:focus-visible {
+  outline: 3px solid var(--spot-blue);
+  outline-offset: 3px;
+}
+
+/* Black Han Sans 는 굵기가 하나뿐이라 브라우저가 억지로 굵게 만들지 않도록 막습니다. */
+.font-display {
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: -0.01em;
+}
+
+/* ───────── 부품 ───────── */
+
+/* 딱딱한 그림자 (번지지 않는 오프셋 그림자) */
+.hard { box-shadow: 4px 4px 0 0 var(--foreground); }
+.hard-sm { box-shadow: 3px 3px 0 0 var(--foreground); }
+
+/* 누르는 맛이 있는 버튼/카드: 호버하면 떠오르고, 누르면 눌립니다 */
+.lift { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.lift:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 0 var(--foreground); }
+.lift:active { transform: translate(3px, 3px); box-shadow: 0 0 0 0 var(--foreground); }
+
+/* 형광펜 하이라이트 — --hl 색으로 글자 아래쪽을 칠합니다 */
+.hl {
+  background-image: linear-gradient(transparent 52%, var(--hl, var(--spot-red)) 52% 94%, transparent 94%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0 0.12em;
+}
+/* 다크모드에서는 밝은 글자가 색 위에 얹히면 읽기 어려우므로, 글자 전체를 색 블록으로 칠하고 짙은 글자를 씁니다 */
+@media (prefers-color-scheme: dark) {
+  .hl {
+    background-image: linear-gradient(var(--hl, var(--spot-red)), var(--hl, var(--spot-red)));
+    color: var(--on-red);
+  }
+}
+
+/* 인쇄 어긋남: 다른 잉크가 살짝 비껴 찍힌 것처럼 보입니다 */
+.misreg { text-shadow: 3px 3px 0 var(--spot-red); }
+
+/* 경고 테이프 (주홍 + 검정) */
+.stripes {
+  background-image: repeating-linear-gradient(-45deg, var(--spot-red) 0 14px, #15120f 14px 28px);
+}
+
+/* 속이 빈 글자 */
+.outline-text {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--foreground);
+}
+
+/* 카드 목록에서 색을 돌려 가며 입힙니다: 주홍 → 코발트 → 샌드 → 딥그린 */
+.tone-cycle > :nth-child(4n + 1) { --tone: var(--spot-red); --on-tone: var(--on-red); }
+.tone-cycle > :nth-child(4n + 2) { --tone: var(--spot-blue); --on-tone: var(--on-blue); }
+.tone-cycle > :nth-child(4n + 3) { --tone: var(--spot-sand); --on-tone: var(--on-sand); }
+.tone-cycle > :nth-child(4n + 4) { --tone: var(--spot-green); --on-tone: var(--on-green); }
+
+/* ───────── 시각 효과 ───────── */
+
+/* 하프톤 점 — 색 블록 한쪽 귀퉁이에서 점이 번져 나갑니다 */
+.halftone { position: relative; overflow: hidden; }
+.halftone > * { position: relative; z-index: 1; }
+.halftone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(21, 18, 15, 0.38) 1.3px, transparent 1.8px);
+  background-size: 8px 8px;
+  -webkit-mask-image: radial-gradient(circle at 100% 100%, #000 0%, transparent 70%);
+  mask-image: radial-gradient(circle at 100% 100%, #000 0%, transparent 70%);
+}
+
+/* 스크롤 진행 바 (헤더 아래) */
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 4px;
+  background: var(--spot-red);
+  transform-origin: left;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+@keyframes grow { to { transform: scaleX(1); } }
+
+/* 스크롤하면 아래에서 떠오르며 나타납니다 (지원하는 브라우저에서만) */
+@keyframes reveal {
+  from { opacity: 0; translate: 0 44px; scale: 0.97; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+@supports (animation-timeline: view()) {
+  .scroll-progress { animation: grow linear both; animation-timeline: scroll(root); }
+  .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+}
+
+/* 마우스 시차: PointerField 가 --nx/--ny(-1~1)를 넣어 줍니다 */
+@media (prefers-reduced-motion: no-preference) {
+  .par-1 { translate: calc(var(--nx, 0) * -8px) calc(var(--ny, 0) * -8px); transition: translate 0.25s ease-out; }
+  .par-2 { translate: calc(var(--nx, 0) * 18px) calc(var(--ny, 0) * 18px); transition: translate 0.25s ease-out; }
+  .par-3 { translate: calc(var(--nx, 0) * -26px) calc(var(--ny, 0) * -26px); transition: translate 0.25s ease-out; }
+}
+
+/* ───────── 움직임 ───────── */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise { animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.rise-2 { animation-delay: 0.08s; }
+.rise-3 { animation-delay: 0.16s; }
+.rise-4 { animation-delay: 0.24s; }
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee { animation: marquee 32s linear infinite; }
+.marquee-rev { animation-direction: reverse; }
+.marquee:hover { animation-play-state: paused; }
+
+@keyframes bob { 50% { translate: 0 -10px; } }
+.bob { animation: bob 3.6s ease-in-out infinite; }
+
+@keyframes spin-slow { to { rotate: 360deg; } }
+.spin-slow { animation: spin-slow 18s linear infinite; }
+
+@keyframes blink { 50% { opacity: 0; } }
+.blink { animation: blink 1s steps(1) infinite; }
+
+@keyframes nudge { 50% { transform: translateX(6px); } }
+.nudge { animation: nudge 1.2s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+  .reveal { opacity: 1; translate: none; scale: none; }
+}
