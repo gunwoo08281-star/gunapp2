@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { PageContainer, Skeleton } from "@/components/ui";
+import { logoutAction } from "@/lib/actions";
 
 export const metadata: Metadata = {
   title: "관리자",
@@ -20,6 +21,15 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <Link href="/admin/projects" className="rounded-full border-2 border-foreground bg-card px-4 py-1.5 font-bold transition-colors hover:bg-spot-red hover:text-on-red">
           프로젝트 관리
         </Link>
+        {/* 로그아웃: 세션 쿠키를 지우고 홈으로 돌아갑니다. 모바일에서도 보이도록 관리자 메뉴 줄에 둡니다. */}
+        <form action={logoutAction} className="ml-auto">
+          <button
+            type="submit"
+            className="hard-sm lift rounded-full border-2 border-foreground bg-foreground px-4 py-1.5 font-bold text-background transition-colors hover:bg-spot-red hover:text-on-red"
+          >
+            로그아웃
+          </button>
+        </form>
       </nav>
       <Suspense
         fallback={

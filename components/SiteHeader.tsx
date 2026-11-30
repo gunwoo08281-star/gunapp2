@@ -19,7 +19,10 @@ async function AdminNav() {
         Admin
       </Link>
       <form action={logoutAction}>
-        <button type="submit" className="text-sm font-bold text-muted transition-colors hover:text-foreground">
+        <button
+          type="submit"
+          className="rounded-full border-2 border-foreground bg-card px-3 py-1 text-xs font-bold text-foreground transition-colors hover:bg-spot-red hover:text-on-red"
+        >
           로그아웃
         </button>
       </form>
