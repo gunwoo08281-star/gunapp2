@@ -1,0 +1,8 @@
+# 배포에 필요 없거나 올리면 안 되는 파일
+# (압축 파일 안에는 .env.local 같은 비밀 값이 들어 있을 수 있습니다)
+*.zip
+.env*
+node_modules
+.next
+.git
+*.tsbuildinfo
