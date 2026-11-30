@@ -1,10 +1,12 @@
 import Link from "next/link";
+import { Suspense } from "react";
+import { AdminFallback } from "@/components/AdminFallback";
 import { PageHeader, cardClass, primaryButton, secondaryButton } from "@/components/ui";
 import { requireAdmin } from "@/lib/auth";
 import { deleteProjectAction } from "@/lib/actions";
 import { categoryLabels, getProjects } from "@/lib/projects";
 
-export default async function AdminProjectsPage() {
+async function ProjectsContent() {
   await requireAdmin();
   const { projects, fromDb } = await getProjects();
 
@@ -54,5 +56,13 @@ export default async function AdminProjectsPage() {
         ))}
       </ul>
     </>
+  );
+}
+
+export default function AdminProjectsPage() {
+  return (
+    <Suspense fallback={<AdminFallback />}>
+      <ProjectsContent />
+    </Suspense>
   );
 }

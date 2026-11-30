@@ -1,5 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 
 // 관리자 세션: 서명된 쿠키 한 개로 관리합니다 (Auth.js 의 JWT 세션과 같은 발상).
 //   쿠키 값 = base64url(payload JSON) + "." + base64url(HMAC-SHA256(payload, AUTH_SECRET))
@@ -74,5 +75,8 @@ export async function readSession(): Promise<SessionPayload | null> {
   const token = store.get(SESSION_COOKIE)?.value;
   // 쿠키가 없으면 시크릿을 건드리지 않고 바로 비로그인으로 처리합니다.
   if (!token) return null;
+  // 만료 검사는 현재 시각(Date.now)을 쓰므로 요청 시점에만 실행되게 합니다. 미리 그려 두는 단계(프리렌더·프리페치)에서
+  // 시각 값이 굳어 버리면 만료된 세션이 유효하게 보일 수 있기 때문입니다.
+  await connection();
   return verifySessionToken(token);
 }

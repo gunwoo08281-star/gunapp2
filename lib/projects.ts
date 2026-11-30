@@ -150,7 +150,7 @@ async function seedOnce() {
   const marker = await Setting.findOneAndUpdate(
     { key: "projects-seeded" },
     { $setOnInsert: { value: "1" } },
-    { upsert: true, new: false },
+    { upsert: true, returnDocument: "before" },
   );
   if (marker) return;
   if ((await Project.estimatedDocumentCount()) > 0) return;

@@ -213,7 +213,7 @@ export default function Home() {
             <div className="flex max-w-2xl flex-col gap-5">
               <span className="font-mono text-xs font-bold tracking-[0.2em] text-[#ff6a3d] uppercase">Security Lab</span>
               <h2 className="font-display text-4xl leading-tight sm:text-6xl">
-                직접 깨 보고
+                직접 해 보고
                 <br />
                 고친 <span className="text-[#ff6a3d]">{vulnerabilities.length}가지</span> 취약점
               </h2>

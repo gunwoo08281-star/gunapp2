@@ -1,9 +1,12 @@
+import { Suspense } from "react";
+import { AdminFallback } from "@/components/AdminFallback";
 import { PageHeader, cardClass, secondaryButton } from "@/components/ui";
 import { requireAdmin } from "@/lib/auth";
 import { deleteMessageAction, toggleMessageReadAction } from "@/lib/actions";
 import { getMessages } from "@/lib/messages";
 
-export default async function AdminMessagesPage() {
+// 세션을 읽는 본문은 <Suspense> 안에서 요청 시점에 실행됩니다.
+async function MessagesContent() {
   await requireAdmin();
 
   let messages: Awaited<ReturnType<typeof getMessages>> = [];
@@ -64,5 +67,13 @@ export default async function AdminMessagesPage() {
         ))}
       </ul>
     </>
+  );
+}
+
+export default function AdminMessagesPage() {
+  return (
+    <Suspense fallback={<AdminFallback />}>
+      <MessagesContent />
+    </Suspense>
   );
 }
