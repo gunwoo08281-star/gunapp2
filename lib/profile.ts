@@ -10,8 +10,8 @@ export const profile = {
   period: "2023.03 ~ 현재",
   location: "대한민국",
   email: "gunwoo0828@naver.com",
-  github: "https://github.com/username",
-  githubLabel: "github.com/username",
+  github: "https://github.com/gunwoo08281-star",
+  githubLabel: "github.com/gunwoo08281-star",
   course: "웹서버보안프로그래밍",
 } as const;
 
