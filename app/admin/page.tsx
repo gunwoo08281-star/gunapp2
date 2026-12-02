@@ -38,9 +38,11 @@ async function MessagesContent() {
               <p className="text-sm font-semibold text-foreground">
                 {!m.read ? <span className="mr-2 rounded-md border-2 border-foreground bg-spot-red px-1.5 py-0.5 font-mono text-[10px] font-bold text-on-red">NEW</span> : null}
                 {m.name}
-                <a href={`mailto:${m.email}`} className="ml-2 font-normal text-muted underline underline-offset-4 hover:text-accent">
-                  {m.email}
-                </a>
+                {m.email ? (
+                  <a href={`mailto:${m.email}`} className="ml-2 font-normal text-muted underline underline-offset-4 hover:text-accent">
+                    {m.email}
+                  </a>
+                ) : null}
               </p>
               <time dateTime={m.createdAt} className="font-mono text-xs text-muted">
                 {m.createdAt ? new Date(m.createdAt).toLocaleString("ko-KR", { timeZone: "Asia/Seoul" }) : ""}

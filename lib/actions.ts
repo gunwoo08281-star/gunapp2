@@ -10,7 +10,7 @@ import { revalidatePath } from "next/cache";
 import { requireAdmin, verifyAdminCredentials } from "./auth";
 import { clearSessionCookie, setSessionCookie } from "./session";
 import { checkRateLimit } from "./rateLimit";
-import { cleanText, isEmail, isSlug, safeNextPath, sanitizeUrl, splitLines } from "./validate";
+import { cleanText, isSlug, safeNextPath, sanitizeUrl, splitLines } from "./validate";
 import { createMessage, deleteMessage, setMessageRead } from "./messages";
 import { createProject, deleteProject, updateProject, type ProjectData } from "./projects";
 
@@ -30,23 +30,18 @@ export async function sendMessageAction(_prev: FormState, formData: FormData): P
   // 허니팟: 사람 눈에는 보이지 않는 입력란입니다. 봇이 채우면 성공한 척 응답하고 저장하지 않습니다.
   if (cleanText(formData.get("website"), 100) !== "") return { ok: true };
 
-  // ✅ [14주차] 해시·DB 같은 비싼 작업보다 먼저 Rate Limiting 을 검사합니다. IP당 10분에 3건.
-  const limit = checkRateLimit(`contact:${await clientIp()}`, 3, 10 * 60_000);
-  if (!limit.allowed) {
-    return { error: `요청이 너무 많습니다. ${Math.ceil(limit.retryAfterSeconds / 60)}분 후 다시 시도해 주세요.` };
-  }
+  // 연락 폼에는 전송 횟수 제한을 두지 않습니다(방문자가 막히지 않게). 스팸은 위 허니팟과 아래 입력 길이 검증으로만 걸러 냅니다.
+  // 로그인에는 별도의 Rate Limiting 이 그대로 적용됩니다(아래 loginAction).
 
+  // 이메일은 받지 않습니다(최소 수집 원칙). 답장이 필요하면 방문자가 메시지에 연락처를 적습니다.
   const name = cleanText(formData.get("name"), 50);
-  // 로그인 칸은 "아이디"입니다. 환경변수 ADMIN_EMAIL 에 넣은 값(이메일이든 아이디든)과 비교합니다.
-  const email = cleanText(formData.get("username"), 254).toLowerCase();
   const message = cleanText(formData.get("message"), 2000);
 
   if (!name) return { error: "이름을 입력해 주세요." };
-  if (!isEmail(email)) return { error: "올바른 이메일 주소를 입력해 주세요." };
   if (message.length < 10) return { error: "메시지는 10자 이상 입력해 주세요." };
 
   try {
-    await createMessage({ name, email, message });
+    await createMessage({ name, message });
   } catch (error) {
     console.error("[contact] 메시지 저장 실패:", error instanceof Error ? error.message : error);
     return { error: "지금은 메시지를 저장할 수 없습니다. 잠시 후 다시 시도하거나 이메일로 연락해 주세요." };

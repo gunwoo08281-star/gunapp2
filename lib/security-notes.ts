@@ -107,7 +107,7 @@ export const appliedDefenses: { title: string; detail: string; where: string }[]
   },
   {
     title: "Rate Limiting",
-    detail: "관리자 로그인(이메일+IP)과 연락 폼(IP)에 고정 윈도우 제한을 걸고, 해시 비교보다 먼저 검사합니다.",
+    detail: "관리자 로그인(아이디+IP)에 고정 윈도우 제한을 걸고, 해시 비교보다 먼저 검사합니다.",
     where: "lib/rateLimit.ts",
   },
   {

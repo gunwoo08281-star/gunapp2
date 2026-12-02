@@ -14,7 +14,7 @@ export function ContactForm() {
     return (
       <div role="status" className="hard rounded-xl border-2 border-foreground bg-spot-green px-6 py-8 text-on-green">
         <p className="font-display text-3xl">메시지가 전달되었습니다.</p>
-        <p className="mt-1 text-sm font-bold">확인 후 남겨 주신 이메일로 답장드리겠습니다.</p>
+        <p className="mt-1 text-sm font-bold">소중한 메시지 감사합니다. 확인하겠습니다.</p>
       </div>
     );
   }
@@ -36,17 +36,11 @@ export function ContactForm() {
         <input id="name" name="name" type="text" required maxLength={50} autoComplete="name" className={inputClass} />
       </div>
       <div className="flex flex-col gap-1.5">
-        <label htmlFor="email" className="text-sm font-medium text-foreground">
-          이메일
-        </label>
-        <input id="email" name="email" type="email" required maxLength={254} autoComplete="email" className={inputClass} />
-      </div>
-      <div className="flex flex-col gap-1.5">
         <label htmlFor="message" className="text-sm font-medium text-foreground">
           메시지
         </label>
         <textarea id="message" name="message" required minLength={10} maxLength={2000} rows={6} className={inputClass} />
-        <span className="text-xs text-muted">10자 이상 2000자 이하</span>
+        <span className="text-xs text-muted">10자 이상 2000자 이하 · 답장을 받고 싶다면 메시지에 연락처를 함께 적어 주세요.</span>
       </div>
 
       {state.error ? (

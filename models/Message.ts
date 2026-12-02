@@ -4,7 +4,8 @@ import { Schema, model, models } from "mongoose";
 const messageSchema = new Schema(
   {
     name: { type: String, required: true, trim: true, maxlength: 50 },
-    email: { type: String, required: true, trim: true, lowercase: true, maxlength: 254 },
+    // 이메일은 더 이상 받지 않습니다. 예전에 저장된 메시지의 값만 남아 있으므로 선택 항목으로 둡니다.
+    email: { type: String, trim: true, lowercase: true, maxlength: 254, default: "" },
     message: { type: String, required: true, trim: true, maxlength: 2000 },
     read: { type: Boolean, default: false },
   },

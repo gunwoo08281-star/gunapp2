@@ -256,7 +256,7 @@ export default function Home() {
             </span>
           </h2>
           <p className="max-w-xl text-base leading-8 text-muted">
-            협업 제안, 질문, 피드백 모두 환영합니다. 연락 폼으로 남겨 주시면 확인 후 답장드리겠습니다.
+            협업 제안, 질문, 피드백 모두 환영합니다. 연락 폼으로 남겨 주시면 확인하겠습니다. 답장이 필요하면 메시지에 연락처를 함께 적어 주세요.
           </p>
           <Link href="/contact" className={`${primaryButton} !px-7 !py-4 !text-base`}>
             메시지 남기기 <span className="nudge inline-block">→</span>
