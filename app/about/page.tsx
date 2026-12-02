@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { BackLink, PageContainer, PageHeader, SectionTitle, Tag, cardClass } from "@/components/ui";
-import { interests, principles, profile } from "@/lib/profile";
+import { certificates, interests, principles, profile } from "@/lib/profile";
 import { getWeeksByPhase } from "@/lib/weeks";
 
 export const metadata: Metadata = { title: "소개" };
@@ -57,11 +57,21 @@ export default function AboutPage() {
       {/* 학력 */}
       <section className="flex flex-col gap-6">
         <SectionTitle>학력</SectionTitle>
-        <div className={`${cardClass} flex flex-col gap-1 px-6 py-5`}>
-          <p className="font-display text-2xl text-foreground">{profile.school}</p>
-          <p className="text-sm text-muted">
-            {profile.major} · {profile.period}
-          </p>
+        <div className={`${cardClass} flex flex-col gap-4 px-6 py-5`}>
+          <div className="flex flex-col gap-1">
+            <p className="font-display text-2xl text-foreground">{profile.school}</p>
+            <p className="text-sm text-muted">
+              {profile.major} · {profile.period}
+            </p>
+          </div>
+          {certificates.length > 0 ? (
+            <div className="flex flex-wrap items-center gap-3 border-t-2 border-line pt-4">
+              <span className="font-mono text-xs font-bold tracking-wider text-accent uppercase">자격증</span>
+              {certificates.map((name) => (
+                <Tag key={name}>{name}</Tag>
+              ))}
+            </div>
+          ) : null}
         </div>
       </section>
 

@@ -15,6 +15,9 @@ export const profile = {
   course: "웹서버보안프로그래밍",
 } as const;
 
+// 소개 페이지의 "학력" 카드에 표시되는 자격증 목록입니다. 항목을 추가하면 그대로 표시됩니다.
+export const certificates = ["네트워크관리사"] as const;
+
 export const interests = [
   "웹 보안",
   "풀스택 개발",
